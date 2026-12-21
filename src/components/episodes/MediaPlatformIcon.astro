@@ -5,7 +5,6 @@ import {
   faSpotify,
   faYoutube,
 } from "@fortawesome/free-brands-svg-icons";
-import { faCircleDown, faCirclePlay } from "@fortawesome/free-regular-svg-icons";
 import { siIheartradio, siPocketcasts } from "simple-icons";
 
 import type { MediaPlatformId } from "../../utils/episode-media";
@@ -14,9 +13,6 @@ interface Props { platform: MediaPlatformId; }
 const { platform } = Astro.props;
 
 const fontAwesomeIcons = {
-  hostedVideo: faCirclePlay,
-  downloadAudio: faCircleDown,
-  downloadVideo: faCircleDown,
   youtube: faYoutube,
   spotify: faSpotify,
   applePodcasts: faApple,

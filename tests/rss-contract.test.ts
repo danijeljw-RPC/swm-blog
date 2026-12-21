@@ -27,6 +27,7 @@ test("RSS serialization includes only episodes with complete enclosures", () => 
       title: "One & Only",
       slug: "one-only",
       episode: 4,
+      podcast: { season: 1 },
       description: "Episode <description>",
       publishedAt: new Date("2026-09-10T00:00:00Z"),
       duration: "56:27",
@@ -51,7 +52,8 @@ test("RSS serialization includes only episodes with complete enclosures", () => 
 
   const xml = serializePodcastRss(channel, [complete, incomplete]);
   assert.match(xml, /<title>One &amp; Only<\/title>/);
-  assert.match(xml, /<guid isPermaLink="true">https:\/\/example\.com\/episodes\/one-only\/<\/guid>/);
+  assert.match(xml, /<guid isPermaLink="true">https:\/\/example\.com\/episodes\/s01e004-one-only\/<\/guid>/);
+  assert.match(xml, /<link>https:\/\/example\.com\/episodes\/s01e004-one-only\/<\/link>/);
   assert.match(xml, /<pubDate>Thu, 10 Sep 2026 00:00:00 GMT<\/pubDate>/);
   assert.match(xml, /<enclosure url="https:\/\/media\.example\/audio\.mp3\?x=1&amp;y=2" length="2048" type="audio\/mpeg" \/>/);
   assert.match(xml, /<itunes:duration>56:27<\/itunes:duration>/);
@@ -87,4 +89,21 @@ test("RSS serialization omits artwork, category and explicit when unset", () => 
   assert.doesNotMatch(xml, /<itunes:image/);
   assert.doesNotMatch(xml, /<itunes:category/);
   assert.doesNotMatch(xml, /<itunes:explicit/);
+});
+
+test("RSS keeps a pinned guid when the episode URL changes", () => {
+  const xml = serializePodcastRss(channel, [{
+    data: {
+      title: "Moved",
+      slug: "moved",
+      episode: 2,
+      description: "Moved episode",
+      publishedAt: new Date("2026-09-10T00:00:00Z"),
+      duration: null,
+      audio: { url: "https://media.example/moved.mp3", mimeType: "audio/mpeg", bytes: 10 },
+      podcast: { guid: "https://example.com/episodes/moved/", season: 1 },
+    },
+  }]);
+  assert.match(xml, /<guid isPermaLink="false">https:\/\/example\.com\/episodes\/moved\/<\/guid>/);
+  assert.match(xml, /<link>https:\/\/example\.com\/episodes\/s01e002-moved\/<\/link>/);
 });

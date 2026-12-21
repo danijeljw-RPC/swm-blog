@@ -1,10 +1,17 @@
-export interface ColourOfTheDay {
-  date: string;
-  hex: string;
+import colourCollection from "../data/colours/colour-collection.json";
+
+export interface Colour {
   name: string;
+  hex: string;
+  family: string;
 }
 
-type FetchImplementation = typeof fetch;
+export interface ColourOfTheDay extends Colour {
+  date: string;
+}
+
+const COLOUR_OFFSET = 1_234;
+const MS_PER_DAY = 86_400_000;
 
 const DEFAULT_TIME_ZONE = "Australia/Adelaide";
 
@@ -32,48 +39,40 @@ export async function getNumberOfTheDay(date = new Date(), timeZone = DEFAULT_TI
   return Number(value % 100n) + 1;
 }
 
-export async function getColourOfTheDay(
+/**
+ * Picks one colour per calendar day (in the site's timezone) from the colour collection.
+ * Days step through the list by a stride that shares no factor with its length, so no
+ * colour repeats until every colour has been shown (5,000 days for the current file).
+ */
+export function getColourOfTheDay(
   date = new Date(),
   timeZone = DEFAULT_TIME_ZONE,
-  fetchImplementation: FetchImplementation = fetch,
-): Promise<ColourOfTheDay> {
+  colours: readonly Colour[] = colourCollection,
+): ColourOfTheDay {
+  if (colours.length === 0) throw new Error("The colour collection is empty.");
   const dateString = getDateInTimeZone(date, timeZone);
-  const bytes = await sha256(`sisters-with-mirrors:colour-of-the-day:${dateString}`);
-  const hue = ((bytes[0] << 8) | bytes[1]) % 360;
-  const saturation = 55 + (bytes[2] % 31);
-  const lightness = 40 + (bytes[3] % 31);
-  const hex = hslToHex(hue, saturation, lightness);
+  const colour = colours[getColourIndex(dateString, colours.length)];
+  return { date: dateString, name: colour.name, hex: colour.hex.toUpperCase(), family: colour.family };
+}
 
-  try {
-    const response = await fetchImplementation(`https://www.thecolorapi.com/id?hex=${hex.slice(1)}`);
-    if (!response.ok) throw new Error(`The Color API returned HTTP ${response.status}`);
-    const colour = await response.json() as { name?: { value?: string }; hex?: { value?: string } };
-    if (!colour.name?.value || !colour.hex?.value) throw new Error("The Color API returned an incomplete colour response.");
+export function getColourIndex(dateString: string, count: number): number {
+  const [year, month, day] = dateString.split("-").map(Number);
+  const dayNumber = Math.floor(Date.UTC(year, month - 1, day) / MS_PER_DAY);
+  const stride = coprimeStride(count);
+  return (((dayNumber * stride + COLOUR_OFFSET) % count) + count) % count;
+}
 
-    return { date: dateString, hex: colour.hex.value, name: colour.name.value };
-  } catch {
-    return { date: dateString, hex, name: "Colour name unavailable" };
-  }
+function coprimeStride(count: number): number {
+  let stride = Math.max(1, Math.floor(count * 0.618));
+  while (gcd(stride, count) !== 1) stride += 1;
+  return stride;
+}
+
+function gcd(a: number, b: number): number {
+  return b === 0 ? a : gcd(b, a % b);
 }
 
 async function sha256(value: string): Promise<Uint8Array> {
   const data = new TextEncoder().encode(value);
   return new Uint8Array(await crypto.subtle.digest("SHA-256", data));
-}
-
-function hslToHex(hue: number, saturation: number, lightness: number): string {
-  const s = saturation / 100;
-  const l = lightness / 100;
-  const chroma = (1 - Math.abs(2 * l - 1)) * s;
-  const x = chroma * (1 - Math.abs(((hue / 60) % 2) - 1));
-  const m = l - chroma / 2;
-  const [r, g, b] = hue < 60 ? [chroma, x, 0]
-    : hue < 120 ? [x, chroma, 0]
-      : hue < 180 ? [0, chroma, x]
-        : hue < 240 ? [0, x, chroma]
-          : hue < 300 ? [x, 0, chroma]
-            : [chroma, 0, x];
-  const toHex = (value: number) => Math.round((value + m) * 255).toString(16).padStart(2, "0");
-
-  return `#${toHex(r)}${toHex(g)}${toHex(b)}`.toUpperCase();
 }

@@ -1,12 +1,8 @@
-export type EpisodeDownloadKind = "audio" | "video";
-
 type Fetcher = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
 
-const extensionFor = (kind: EpisodeDownloadKind) => kind === "audio" ? "mp3" : "mp4";
-
+/** Streams an episode's MP3 back as an attachment named `<filename>.mp3`. */
 export async function createEpisodeDownloadResponse(
-  slug: string,
-  kind: EpisodeDownloadKind,
+  filename: string,
   mediaUrl: string | null | undefined,
   fetcher: Fetcher = fetch,
 ) {
@@ -16,7 +12,7 @@ export async function createEpisodeDownloadResponse(
   if (!media.ok) return new Response("Media unavailable", { status: 502 });
 
   const headers = new Headers({
-    "Content-Disposition": `attachment; filename="${slug}.${extensionFor(kind)}"`,
+    "Content-Disposition": `attachment; filename="${filename}.mp3"`,
     "Content-Type": media.headers.get("Content-Type") ?? "application/octet-stream",
     "X-Content-Type-Options": "nosniff",
   });

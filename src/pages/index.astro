@@ -26,10 +26,8 @@ const date = getVisitorLocalDate(new Date(), timeZone);
 const tarotDraw = await getDailyTarotDraw(date, timeZone, cards.length);
 const tarotCard = cards[tarotDraw.cardIndex];
 const zodiacSign = getCurrentZodiacSign(date)!;
-const [colourOfTheDay, numberOfTheDay] = await Promise.all([
-  getColourOfTheDay(new Date(), site.timezone),
-  getNumberOfTheDay(new Date(), site.timezone),
-]);
+const colourOfTheDay = getColourOfTheDay(new Date(), site.timezone);
+const numberOfTheDay = await getNumberOfTheDay(new Date(), site.timezone);
 Astro.response.headers.set("Cache-Control", "private, no-store");
 ---
 

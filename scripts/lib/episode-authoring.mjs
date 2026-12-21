@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 
 const categoriesUrl = new URL("../../src/config/categories.json", import.meta.url);
@@ -68,11 +69,10 @@ heroImageAlt: ${heroImageAlt ? yamlQuote(heroImageAlt) : "''"}
 duration: null
 audio: ${audio}
 video:
-  hosted: ${nullableUrl(input.hostedVideoUrl)}
   youtube: ${nullableUrl(input.youtubeUrl)}
   spotify: ${nullableUrl(input.spotifyUrl)}
 podcast:
-  guid: null
+  guid: ${yamlQuote(input.guid ?? randomUUID())}
   season: ${input.season ?? 1}
   episodeType: full
   explicit: null

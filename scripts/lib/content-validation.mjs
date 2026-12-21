@@ -99,12 +99,29 @@ function validateEpisodeShape(file, data, categories, hostIds, errors) {
       if (!Number.isInteger(data.audio.bytes) || data.audio.bytes < 1) errors.push(`${file}: audio.bytes must be a positive integer`);
     }
   }
-  if (data.video?.hosted != null && !mediaUrlPattern.test(data.video.hosted)) {
-    errors.push(`${file}: video.hosted must be a root-relative path or an HTTPS URL`);
-  }
   if (data.transcript != null && !mediaUrlPattern.test(data.transcript)) {
     errors.push(`${file}: transcript must be a root-relative path or an HTTPS URL`);
   }
+}
+
+export function validateColourCollection(file, value) {
+  const errors = [];
+  if (!Array.isArray(value) || value.length === 0) return [`${file}: must be a non-empty array of colours`];
+  const names = new Set();
+  const hexes = new Set();
+  value.forEach((colour, index) => {
+    const where = `${file}[${index}]`;
+    const name = typeof colour?.name === "string" ? colour.name.trim() : "";
+    const hex = typeof colour?.hex === "string" ? colour.hex.toUpperCase() : "";
+    if (!name) errors.push(`${where}: name is required`);
+    if (!/^#[0-9A-F]{6}$/.test(hex)) errors.push(`${where}: hex must look like #RRGGBB`);
+    if (typeof colour?.family !== "string" || !colour.family.trim()) errors.push(`${where}: family is required`);
+    if (name && names.has(name.toLowerCase())) errors.push(`${where}: duplicate name "${name}"`);
+    if (hex && hexes.has(hex)) errors.push(`${where}: duplicate hex ${hex}`);
+    names.add(name.toLowerCase());
+    hexes.add(hex);
+  });
+  return errors;
 }
 
 function validateArticleShape(file, data, categories, errors) {
@@ -143,6 +160,9 @@ export async function validateContent(rootDirectory) {
       const value = JSON.parse(await readFile(file, "utf8"));
       filesChecked += 1;
       if (file === path.join(root, "src/data/hosts.json")) hosts = value;
+      if (file === path.join(root, "src/data/colours/colour-collection.json")) {
+        errors.push(...validateColourCollection(relative(root, file), value));
+      }
     } catch (error) {
       filesChecked += 1;
       errors.push(`${relative(root, file)}: invalid JSON (${error.message})`);

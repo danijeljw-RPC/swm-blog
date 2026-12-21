@@ -20,10 +20,11 @@ The generated episode starts as `draft: true`.
 1. Edit the generated Markdown in `src/content/episodes/`.
 2. Put episode artwork below `public/images/episodes/`, then use a root-relative path such as `/images/episodes/2026/09/swm-002-cover.webp`.
 3. Embed the finished MP3's ID3 tags before uploading it. The site cannot add or alter ID3 data after upload.
-4. Upload the final MP3 and MP4 to R2; use each full, public URL exactly as supplied. This may be a temporary `https://pub-…r2.dev/path/to/file` URL before the production custom domain is mapped.
+4. Upload the final MP3 to R2 (video lives on YouTube only; the site no longer hosts MP4s); use each full, public URL exactly as supplied. This may be a temporary `https://pub-…r2.dev/path/to/file` URL before the production custom domain is mapped.
 5. Add the MP3 URL, MIME type, and exact byte size in `audio`; this is the complete RSS enclosure contract.
-6. Add the R2-hosted video, YouTube, and Spotify-video URL in `video`. A populated `video.hosted` creates the first-party watch page; YouTube and Spotify remain external links.
-7. Set `podcast.season`, `episodeType`, and `explicit` accurately. Leave `guid` blank unless you have an existing immutable GUID; the site uses its permanent article URL as the fallback GUID.
+6. Add the YouTube URL (and Spotify episode URL, if any) in `video`. Both are external links; the Spotify link only appears once the show's Spotify URL is set in `src/config/podcast.ts`.
+7. Set `podcast.season`, `episodeType`, and `explicit` accurately. `podcast.season` and `episode` make up the page URL, e.g. `/episodes/s01e004-never-ignore-dreams-or-tarot-part-1/`, so settle them (and the slug) before publishing.
+   The generator fills `podcast.guid` with a random UUID. Never change a published episode's `guid`: podcast apps use it to recognise the episode, and a new value shows up as a duplicate. Season 1 episodes keep their original article URLs as their guids.
 8. Change `draft` to `false` when the episode is ready to publish.
 9. Validate and preview:
 
@@ -75,11 +76,10 @@ heroImageAlt: "Abstract fixture artwork"
 duration: null
 audio: null
 video:
-  hosted: null
   youtube: null
   spotify: null
 podcast:
-  guid: null
+  guid: "00000000-0000-4000-8000-000000000000"
   season: 1
   episodeType: full
   explicit: null
@@ -108,7 +108,16 @@ Add reflective questions.
 The article page infers whether an entry is text-only or an episode from its
 `audio` and `video` values. Do not add a manual "Listen or watch" section: when
 at least one real media URL is present, the page creates a compact media panel
-after the article. Text-only articles do not render that panel.
+after the article. Text-only articles do not render that panel. "Listen to audio"
+opens the episode's own listen page (`/episodes/<s01e004-slug>/listen/`), which has
+the audio player and the MP3 download.
+
+## Episode URLs
+
+Episode pages live at `/episodes/sNNeNNN-<slug>/`. URLs from before the season
+code (`/episodes/<slug>/`, plus `/watch/` and `/download/...`) are permanently
+redirected (301) by `src/middleware.ts`: article URLs go to the new page, and old
+watch/MP4 URLs go to the episode's YouTube video.
 
 ## Podcast RSS enclosure rule
 
@@ -119,12 +128,10 @@ audio:
   url: "/podcasts/season-01/episode-001/episode.mp3"
   mimeType: "audio/mpeg"
   bytes: 12345678
-video:
-  hosted: "/podcasts/season-01/episode-001/episode.mp4"
 transcript: "/podcasts/season-01/episode-001/episode.vtt"
 ```
 
-Root-relative audio, hosted-video, and transcript paths are resolved against
+Root-relative audio and transcript paths are resolved against
 `PUBLIC_MEDIA_URL`. Use a complete `https://` URL instead when media is hosted
 elsewhere; complete HTTPS URLs are preserved unchanged.
 

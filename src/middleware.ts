@@ -1,8 +1,24 @@
 import { defineMiddleware } from "astro:middleware";
+import { getCollection } from "astro:content";
 import { AccessDeniedError, verifyAccessRequest } from "./lib/admin/access";
+import { getLegacyEpisodeRedirect, getPublishedEpisodes } from "./utils/episodes";
+
+async function legacyEpisodeRedirect(pathname: string): Promise<Response | null> {
+  if (!pathname.startsWith("/episodes/")) return null;
+  const episodes = getPublishedEpisodes(await getCollection("episodes")).map(({ data }) => data);
+  const location = getLegacyEpisodeRedirect(pathname, episodes);
+  return location ? new Response(null, { status: 301, headers: { Location: location } }) : null;
+}
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const { pathname } = context.url;
+
+  // Old /episodes/<slug>/ URLs (before season codes) permanently move to their new home.
+  if (!context.isPrerendered) {
+    const redirect = await legacyEpisodeRedirect(pathname);
+    if (redirect) return redirect;
+  }
+
   const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
 
   if (!isAdminRoute) {

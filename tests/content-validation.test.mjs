@@ -21,7 +21,7 @@ heroImage: null
 heroImageAlt: ""
 duration: null
 audio: null
-video: { hosted: null, youtube: null, spotify: null }
+video: { youtube: null, spotify: null }
 podcast: { spotify: null, apple: null, amazon: null, iheart: null }
 transcript: null
 hosts: [dj, warren]
@@ -150,10 +150,6 @@ test("root-relative first-party media paths are valid", async () => {
     .replace(
       "audio: null",
       'audio: { url: "/podcasts/episode.mp3", mimeType: "audio/mpeg", bytes: 123 }',
-    )
-    .replace(
-      "video: { hosted: null, youtube: null, spotify: null }",
-      'video: { hosted: "/podcasts/episode.mp4", youtube: null, spotify: null }',
     )
     .replace("transcript: null", 'transcript: "/podcasts/episode.vtt"');
   await writeFile(path.join(root, "src/content/episodes/media.md"), content);

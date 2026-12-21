@@ -45,7 +45,6 @@ const episodes = defineCollection({
         .optional(),
       video: z
         .object({
-          hosted: optionalMediaUrl,
           youtube: optionalUrl,
           spotify: optionalUrl,
         })

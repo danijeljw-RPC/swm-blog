@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { getCurrentZodiacSign } from "../src/config/zodiac.ts";
+import colourCollection from "../src/data/colours/colour-collection.json" with { type: "json" };
 import {
+  getColourIndex,
   getColourOfTheDay,
   getDateInTimeZone,
   getNumberOfTheDay,
@@ -41,31 +43,50 @@ test("number of the day is repeatable, bounded, and changes independently across
   assert.ok(nextDay >= 1 && nextDay <= 100);
 });
 
-test("colour of the day derives its hex then returns the public API name", async () => {
-  let requestedUrl = "";
-  const result = await getColourOfTheDay(
-    new Date("2026-09-11T12:00:00.000Z"),
-    "Australia/Adelaide",
-    async (input) => {
-      requestedUrl = String(input);
-      return new Response(JSON.stringify({ name: { value: "Midnight Bloom" }, hex: { value: "#123ABC" } }));
-    },
-  );
+test("colour of the day comes from the colour collection and is stable all day in Adelaide", () => {
+  const morning = getColourOfTheDay(new Date("2026-09-10T15:00:00.000Z"), "Australia/Adelaide");
+  const evening = getColourOfTheDay(new Date("2026-09-11T13:00:00.000Z"), "Australia/Adelaide");
+  const nextDay = getColourOfTheDay(new Date("2026-09-11T15:00:00.000Z"), "Australia/Adelaide");
 
-  assert.equal(result.date, "2026-09-11");
-  assert.equal(result.name, "Midnight Bloom");
-  assert.equal(result.hex, "#123ABC");
-  assert.match(requestedUrl, /^https:\/\/www\.thecolorapi\.com\/id\?hex=[0-9A-F]{6}$/);
+  assert.equal(morning.date, "2026-09-11");
+  assert.deepEqual(morning, evening);
+  assert.notEqual(nextDay.hex, morning.hex);
+  assert.ok(colourCollection.some((colour) => colour.name === morning.name && colour.hex.toUpperCase() === morning.hex));
+  assert.match(morning.hex, /^#[0-9A-F]{6}$/);
+  assert.ok(morning.family.length > 0);
 });
 
-test("colour of the day remains displayable when the public API is unavailable", async () => {
-  const result = await getColourOfTheDay(
-    new Date("2026-09-11T12:00:00.000Z"),
-    "Australia/Adelaide",
-    async () => new Response("unavailable", { status: 503 }),
-  );
+test("no colour repeats until every colour in the collection has been shown", () => {
+  const count = colourCollection.length;
+  const seen = new Set<number>();
+  const start = Date.UTC(2026, 11, 21);
+  for (let day = 0; day < count; day += 1) {
+    const date = new Date(start + day * 86_400_000).toISOString().slice(0, 10);
+    seen.add(getColourIndex(date, count));
+  }
+  assert.equal(seen.size, count);
+});
 
-  assert.equal(result.date, "2026-09-11");
-  assert.equal(result.name, "Colour name unavailable");
-  assert.match(result.hex, /^#[0-9A-F]{6}$/);
+test("the colour picker works for any collection size", () => {
+  for (const count of [1, 2, 7, 10, 4999]) {
+    const seen = new Set<number>();
+    for (let day = 0; day < count; day += 1) seen.add(getColourIndex(new Date(Date.UTC(2027, 0, 1) + day * 86_400_000).toISOString().slice(0, 10), count));
+    assert.equal(seen.size, count, `count=${count}`);
+  }
+});
+
+test("the colour collection file is valid", async () => {
+  const { validateColourCollection } = await import("../scripts/lib/content-validation.mjs");
+  assert.deepEqual(validateColourCollection("colour-collection.json", colourCollection), []);
+  assert.equal(colourCollection.length, 5000);
+  assert.deepEqual(
+    validateColourCollection("x.json", [{ name: "A", hex: "#ABCDEF", family: "Blue" }, { name: "a", hex: "#abcdef", family: "" }, { name: "", hex: "red", family: "Red" }]),
+    [
+      "x.json[1]: family is required",
+      'x.json[1]: duplicate name "a"',
+      "x.json[1]: duplicate hex #ABCDEF",
+      "x.json[2]: name is required",
+      "x.json[2]: hex must look like #RRGGBB",
+    ],
+  );
 });

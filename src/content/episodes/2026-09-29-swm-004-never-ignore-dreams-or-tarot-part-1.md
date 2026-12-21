@@ -34,11 +34,10 @@ audio:
   mimeType: "audio/mpeg"
   bytes: 91796115
 video:
-  hosted: "/podcasts/season-01/episode-004/sisters-with-mirrors-s01e004.mp4"
   youtube: "https://youtu.be/qJKoj9Z4apk"
   spotify: null
 podcast:
-  guid: null
+  guid: "https://sisterswithmirrors.com/episodes/never-ignore-dreams-or-tarot-part-1/"
   season: 1
   episodeType: full
   explicit: null
@@ -202,7 +201,7 @@ Dreams can expose the distance between an intellectual conclusion and an emotion
 
 ## The card DJ wanted to correct
 
-In the [previous episode](/episodes/biohacking-psychic-abilities-listening-beyond/), the Ace of Cups appeared reversed.
+In the [previous episode](/episodes/s01e003-biohacking-psychic-abilities-listening-beyond/), the Ace of Cups appeared reversed.
 
 Upright, the card is commonly associated with emotional beginnings, openness and abundance. Reversed, its image suggests water pouring away: depleted energy, blocked emotion or a cup being emptied faster than it is filled.
 

@@ -1,3 +1,4 @@
+import { episodePath } from "./episodes";
 interface EnclosureData {
   audio?: {
     url?: string;
@@ -69,7 +70,7 @@ export function serializePodcastRss(
 ): string {
   const items = episodes.flatMap(({ data }) => {
     if (!hasCompleteEnclosure(data)) return [];
-    const episodeUrl = new URL(`/episodes/${data.slug}/`, channel.link).toString();
+    const episodeUrl = new URL(episodePath(data), channel.link).toString();
     const duration = data.duration
       ? `\n      <itunes:duration>${escapeXml(data.duration)}</itunes:duration>`
       : "";
