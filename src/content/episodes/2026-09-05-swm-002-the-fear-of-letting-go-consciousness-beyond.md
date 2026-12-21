@@ -29,11 +29,10 @@ audio:
   mimeType: "audio/mpeg"
   bytes: 54402989
 video:
-  hosted: "/podcasts/season-01/episode-002/sisters-with-mirrors-s01e002.mp4"
   youtube: "https://youtu.be/jF7ZY6hqtP0"
   spotify: null
 podcast:
-  guid: null
+  guid: "https://sisterswithmirrors.com/episodes/the-fear-of-letting-go-consciousness-beyond/"
   season: 1
   episodeType: full
   explicit: null

@@ -99,9 +99,6 @@ function validateEpisodeShape(file, data, categories, hostIds, errors) {
       if (!Number.isInteger(data.audio.bytes) || data.audio.bytes < 1) errors.push(`${file}: audio.bytes must be a positive integer`);
     }
   }
-  if (data.video?.hosted != null && !mediaUrlPattern.test(data.video.hosted)) {
-    errors.push(`${file}: video.hosted must be a root-relative path or an HTTPS URL`);
-  }
   if (data.transcript != null && !mediaUrlPattern.test(data.transcript)) {
     errors.push(`${file}: transcript must be a root-relative path or an HTTPS URL`);
   }

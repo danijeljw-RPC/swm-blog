@@ -48,7 +48,6 @@ try {
   }
   const youtubeUrl = (await prompt.question("YouTube URL (optional): ")).trim();
   const spotifyUrl = (await prompt.question("Spotify URL (optional): ")).trim();
-  const hostedVideoUrl = (await prompt.question("R2 video URL (optional): ")).trim();
   const heroImage = (await prompt.question("Hero image path (optional): ")).trim();
   const heroImageAlt = heroImage ? await askRequired("Hero image alt text") : "";
 
@@ -84,7 +83,6 @@ try {
       audioBytes,
       youtubeUrl,
       spotifyUrl,
-      hostedVideoUrl,
       heroImage,
       heroImageAlt,
     }),

@@ -1,0 +1,53 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import EpisodeAudioPlayer from "../../../components/episodes/EpisodeAudioPlayer.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { episodeAudioDownloadPath, episodePath, episodeUrlSlug, getPublishedEpisodes } from "../../../utils/episodes";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const episodes = getPublishedEpisodes(await getCollection("episodes"));
+  return episodes
+    .filter((entry) => Boolean(entry.data.audio))
+    .map((entry) => ({ params: { slug: episodeUrlSlug(entry.data) }, props: { entry } }));
+}
+
+interface Props { entry: CollectionEntry<"episodes">; }
+const { entry } = Astro.props;
+const { data } = entry;
+---
+<BaseLayout title={`Listen: ${data.title}`} description={data.description} image={data.heroImage} noindex={data.seo.noindex}>
+  <article class="listen-page site-container">
+    <header class:list={["listen-header", data.heroImage && "listen-header--with-image"]}>
+      {data.heroImage && <img src={data.heroImage} alt={data.heroImageAlt} />}
+      <div>
+        <p class="listen-meta">Season {data.podcast.season} · Episode {data.episode}{data.duration && <> · {data.duration}</>}</p>
+        <h1>{data.title}</h1>
+        <p class="listen-description">{data.description}</p>
+      </div>
+    </header>
+    <section class="framed-panel listen-player" aria-label={`Audio player: ${data.title}`}>
+      <EpisodeAudioPlayer episode={data} />
+    </section>
+    <div class="button-row listen-actions">
+      <a class="button" href={episodePath(data)}>Read the episode</a>
+      <a class="button button--quiet" href={episodeAudioDownloadPath(data)}>Download MP3</a>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .listen-page { width: min(calc(100% - 2rem), 56rem); padding-block: var(--space-5) var(--space-6); }
+  .listen-header { display: grid; gap: var(--space-4); align-items: center; }
+  .listen-header img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; border: 1px solid var(--swm-border); }
+  .listen-meta { color: var(--swm-gold-light); font-size: .78rem; }
+  h1 { max-width: 20ch; font-size: clamp(2rem, 5vw, 3.25rem); }
+  .listen-description { color: var(--swm-text-muted); }
+  .listen-player { margin-top: var(--space-5); padding: var(--space-3) var(--space-4) var(--space-4); }
+  .listen-actions { margin-top: var(--space-4); }
+  @media (min-width: 48rem) {
+    .listen-page { width: min(calc(100% - 4rem), 56rem); }
+    .listen-header--with-image { grid-template-columns: minmax(14rem, 22rem) 1fr; }
+  }
+</style>

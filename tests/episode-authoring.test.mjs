@@ -42,7 +42,8 @@ test("renderEpisodeMarkdown quotes YAML and leaves optional links null", () => {
 
   assert.match(markdown, /title: 'A Mirror: "Reflected"'/);
   assert.match(markdown, /youtube: null/);
-  assert.match(markdown, /hosted: null/);
+  assert.doesNotMatch(markdown, /hosted:/);
+  assert.match(markdown, /guid: '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'/);
   assert.doesNotMatch(markdown, /vimeo:/);
   assert.match(markdown, /audio: null/);
   assert.match(markdown, /## In this episode/);

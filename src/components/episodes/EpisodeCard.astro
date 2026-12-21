@@ -2,6 +2,7 @@
 import type { EpisodeEntry } from "../../types/episode";
 import type { CategoryKey } from "../../config/categories";
 import CategoryBadge from "./CategoryBadge.astro";
+import { episodePath } from "../../utils/episodes";
 interface Props { entry: EpisodeEntry; }
 const { entry } = Astro.props;
 const { data } = entry;
@@ -10,11 +11,11 @@ const { data } = entry;
   {data.heroImage && <img src={data.heroImage} alt={data.heroImageAlt} loading="lazy" />}
   <div class="episode-card__content">
     <p class="episode-meta">Episode {data.episode} · <time datetime={data.publishedAt.toISOString()}>{data.publishedAt.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" })}</time></p>
-    <h3><a href={`/episodes/${data.slug}/`}>{data.title}</a></h3>
+    <h3><a href={episodePath(data)}>{data.title}</a></h3>
     {data.fixture && <p class="fixture-notice">Fixture episode — demonstration content only.</p>}
     <p>{data.excerpt}</p>
     <div class="categories">{data.categories.map((category) => <CategoryBadge category={category as CategoryKey} />)}</div>
-    {data.video.hosted && <div class="button-row"><a class="button button--quiet" href={`/episodes/${data.slug}/watch/`}>Watch video</a></div>}
+    {data.video.youtube && <div class="button-row"><a class="button button--quiet" href={data.video.youtube} target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div>}
   </div>
 </article>
 <style>

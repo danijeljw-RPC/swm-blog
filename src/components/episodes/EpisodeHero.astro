@@ -1,5 +1,6 @@
 ---
 import type { EpisodeEntry } from "../../types/episode";
+import { episodePath } from "../../utils/episodes";
 interface Props { entry: EpisodeEntry; compact?: boolean; }
 const { entry, compact = false } = Astro.props;
 const { data } = entry;
@@ -12,8 +13,8 @@ const { data } = entry;
     {data.fixture && <p class="fixture-notice">Fixture episode — demonstration content only.</p>}
     <p>{data.description}</p>
     <div class="button-row">
-      <a class="button" href={`/episodes/${data.slug}/`}>Read episode</a>
-      {data.video.hosted && <a class="button button--quiet" href={`/episodes/${data.slug}/watch/`}>Watch video</a>}
+      <a class="button" href={episodePath(data)}>Read episode</a>
+      {data.video.youtube && <a class="button button--quiet" href={data.video.youtube} target="_blank" rel="noopener noreferrer">Watch on YouTube</a>}
     </div>
   </div>
 </article>
