@@ -2,7 +2,7 @@
 import type { ConfiguredPlatform } from "../../utils/links";
 type Props = ConfiguredPlatform;
 const { id, label, url } = Astro.props;
-const hasLogo = ["applePodcasts", "deezer", "pandora", "stitcher", "tunein"].includes(id);
+const hasLogo = ["applePodcasts", "deezer", "pandora", "stitcher", "tunein", "amazonMusic"].includes(id);
 ---
 <a href={url} target="_blank" rel="noopener noreferrer">
   {hasLogo && <img src={`/images/badges/${id.toLowerCase()}.svg`} alt="" width="24" height="24" />}
