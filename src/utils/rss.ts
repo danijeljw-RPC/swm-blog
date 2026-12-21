@@ -90,6 +90,7 @@ export function serializePodcastRss(
       <description>${escapeXml(data.description)}</description>
       <pubDate>${data.publishedAt.toUTCString()}</pubDate>
       <enclosure url="${escapeXml(data.audio.url)}" length="${data.audio.bytes}" type="${escapeXml(data.audio.mimeType)}" />
+      <itunes:season>${data.podcast?.season ?? 1}</itunes:season>
       <itunes:episode>${data.episode}</itunes:episode>${duration}${episodeType}${explicit}
     </item>`];
   });
