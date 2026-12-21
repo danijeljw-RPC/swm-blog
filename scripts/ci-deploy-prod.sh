@@ -8,16 +8,18 @@ if [ -n "$BRANCH" ] && [ "$BRANCH" != "main" ]; then
   exit 0
 fi
 
-CONFIG="dist/server/wrangler.json"
+OUTPUT=".cloudflare/output/v1"
 node -e '
   const fs = require("node:fs");
-  const config = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
-  const d1 = config.d1_databases?.find((item) => item.binding === "SUBMISSIONS_DB");
-  const session = config.kv_namespaces?.find((item) => item.binding === "SESSION");
-  if (config.name !== "swm-blog-prod" || d1?.database_id !== "47fdbd25-5492-4159-ac6b-983fbdc9f2ac" || session?.id !== "cb5f9a0f24c04863a87ca076854aa2c5") {
-    throw new Error("PROD generated Wrangler configuration does not match the PROD deployment contract");
+  const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
+  const output = read(process.argv[1] + "/config.json");
+  const worker = read(process.argv[1] + "/workers/default/worker.config.json");
+  const d1 = worker.env?.SUBMISSIONS_DB;
+  const session = worker.env?.SESSION;
+  if (output.buildContext?.mode !== "prod" || worker.name !== "swm-blog-prod" || d1?.type !== "d1" || d1.id !== "47fdbd25-5492-4159-ac6b-983fbdc9f2ac" || session?.type !== "kv" || session.id !== "cb5f9a0f24c04863a87ca076854aa2c5") {
+    throw new Error("PROD build output does not match the PROD deployment contract");
   }
-' "$CONFIG"
+' "$OUTPUT"
 
 echo "Deploying Sisters with Mirrors PROD"
-npx wrangler deploy --config "$CONFIG"
+npx cf deploy --prebuilt --mode prod

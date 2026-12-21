@@ -12,3 +12,7 @@ coverage/
 .DS_Store
 .data/
 youtube-episode-003.txt
+
+
+.dev.vars*
+.cloudflare/

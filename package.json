@@ -7,18 +7,19 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "build:dev": "CLOUDFLARE_ENV=dev astro build",
-    "build:prod": "CLOUDFLARE_ENV=prod astro build",
+    "build:dev": "CLOUDFLARE_ENV=dev cf build --mode dev",
+    "build:prod": "CLOUDFLARE_ENV=prod cf build --mode prod",
     "deploy:dev": "scripts/ci-build-dev.sh && scripts/ci-deploy-dev.sh",
     "deploy:prod": "scripts/ci-build-prod.sh && scripts/ci-deploy-prod.sh",
     "check": "astro check",
     "test": "node --import tsx --test \"tests/**/*.test.{mjs,ts}\"",
     "new:episode": "node scripts/new-episode.mjs",
     "update:locations": "bash scripts/update-geonames-json.sh",
-    "validate:content": "node scripts/validate-content.mjs"
+    "validate:content": "node scripts/validate-content.mjs",
+    "generate-types": "cf workers types"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.11",
+    "@astrojs/cloudflare": "^15.0.0",
     "@fontsource/cormorant-garamond": "^5.2.10",
     "@fontsource/inter": "^5.2.8",
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
@@ -32,11 +33,12 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@cloudflare/vite-plugin": "^2.0.0",
     "@types/node": "22.20.2",
+    "cf": "^1.2.0",
     "sharp": "0.35.4",
     "tsx": "4.23.13",
     "typescript": "6.0.3",
-    "wrangler": "4.130.0",
     "yaml": "2.9.0"
   },
   "engines": {
