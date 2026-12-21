@@ -35,7 +35,7 @@ audio:
   bytes: 91796115
 video:
   youtube: "https://youtu.be/tVYV02l5ShY"
-  spotify: null
+  spotify: "https://open.spotify.com/episode/0hApuIKRMRXZ97VsTSEZCl?si=H1O12novQ12wJS9oP06sFA"
 podcast:
   guid: "https://sisterswithmirrors.com/episodes/never-ignore-dreams-or-tarot-part-1/"
   season: 1

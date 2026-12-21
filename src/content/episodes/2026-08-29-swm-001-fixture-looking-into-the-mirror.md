@@ -31,7 +31,7 @@ audio:
   bytes: 73206314
 video:
   youtube: "https://youtu.be/fuE0tMqEHVE"
-  spotify: null
+  spotify: "https://open.spotify.com/episode/6Z7JamojFndYx8TjoK0c5g?si=s1v-YZH5S-6lBYUYdg9uzw"
 podcast:
   guid: "https://sisterswithmirrors.com/episodes/introduction-to-sisters-with-mirrors/"
   season: 1

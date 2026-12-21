@@ -1,6 +1,7 @@
 ---
 import type { EpisodeEntry } from "../../types/episode";
 import type { CategoryKey } from "../../config/categories";
+import MediaPlatformIcon from "./MediaPlatformIcon.astro";
 import CategoryBadge from "./CategoryBadge.astro";
 import { episodePath } from "../../utils/episodes";
 interface Props { entry: EpisodeEntry; }
@@ -15,15 +16,31 @@ const { data } = entry;
     {data.fixture && <p class="fixture-notice">Fixture episode — demonstration content only.</p>}
     <p>{data.excerpt}</p>
     <div class="categories">{data.categories.map((category) => <CategoryBadge category={category as CategoryKey} />)}</div>
-    {data.video.youtube && <div class="button-row"><a class="button button--quiet" href={data.video.youtube} target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div>}
+    {data.video.youtube && (
+      <div class="button-row">
+        <a class="button button--quiet youtube-button" href={data.video.youtube} target="_blank" rel="noopener noreferrer">
+          <MediaPlatformIcon platform="youtube" />
+          Watch on YouTube
+        </a>
+      </div>
+    )}
   </div>
 </article>
 <style>
   .episode-card { display: flex; min-height: 100%; flex-direction: column; }
   img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--swm-border); }
-  .episode-card__content { position: relative; z-index: 1; padding: var(--space-4); }
+  .episode-card__content { display: flex; flex-direction: column; flex: 1; position: relative; z-index: 1; padding: var(--space-4); }
   .episode-meta { color: var(--swm-gold-light); font-size: 0.73rem; }
   h3 a { text-decoration: none; }
   .categories { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-3); }
-  .button-row { margin-top: var(--space-3); }
+  .button-row { margin-top: auto; padding-top: var(--space-3); }
+  .button.youtube-button { gap: 0.6rem; border-color: var(--swm-border); }
+  .button.youtube-button:hover { border-color: var(--swm-gold); }
+  .youtube-button :global(svg) {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    fill: #ff0033;
+    background: linear-gradient(white, white) center / 50% 45% no-repeat;
+  }
 </style>

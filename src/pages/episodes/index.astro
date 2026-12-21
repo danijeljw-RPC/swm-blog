@@ -8,8 +8,8 @@ const episodes = getPublishedEpisodes(await getCollection("episodes"));
 ---
 <BaseLayout title="Episodes" description="Read Sisters with Mirrors podcast and videocast episode articles.">
   <section class="page-section site-container">
-    <SectionHeading title="Episodes" introduction="Weekly articles with listening and viewing destinations supplied automatically by each episode's metadata." />
+    <SectionHeading title="Episodes" />
     {episodes.length ? <div class="grid">{episodes.map((entry) => <EpisodeCard entry={entry} />)}</div> : <p>No episodes have been published yet.</p>}
   </section>
 </BaseLayout>
-<style>.grid { display: grid; gap: var(--space-4); } @media (min-width: 42rem) { .grid { grid-template-columns: repeat(2, 1fr); } } @media (min-width: 68rem) { .grid { grid-template-columns: repeat(3, 1fr); } }</style>
+<style>.grid { display: grid; gap: var(--space-4); } @media (min-width: 42rem) { .grid { grid-auto-rows: 1fr; grid-template-columns: repeat(2, 1fr); } } @media (min-width: 68rem) { .grid { grid-template-columns: repeat(3, 1fr); } }</style>

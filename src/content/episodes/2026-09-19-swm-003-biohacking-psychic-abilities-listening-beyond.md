@@ -36,7 +36,7 @@ audio:
   bytes: 125099600
 video:
   youtube: "https://youtu.be/Cl2CSA9ehOo"
-  spotify: null
+  spotify: "https://open.spotify.com/episode/3HrGjAUUIomWmvRv3C4CEp?si=pgQ1eLxpT5-USpnMgeGmRw"
 podcast:
   guid: "https://sisterswithmirrors.com/episodes/biohacking-psychic-abilities-listening-beyond/"
   season: 1
