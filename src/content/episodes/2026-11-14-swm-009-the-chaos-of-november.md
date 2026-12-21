@@ -21,7 +21,7 @@ audio:
   mimeType: 'audio/mpeg'
   bytes: 128763722
 video:
-  youtube: null
+  youtube: "https://youtu.be/3TL3XKPIjms"
   spotify: null
 podcast:
   guid: "9ca1716d-86ae-4339-b79c-cdf14db0d430"
