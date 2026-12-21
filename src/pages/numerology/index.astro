@@ -25,7 +25,7 @@ interface NumerologyEntry { number: number; title: string; energy: string; }
 <style>
   .numerology-page { padding-bottom: var(--space-7); }
   .number-grid { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--swm-border); border-left: 1px solid var(--swm-border); }
-  .number-card { display: grid; min-height: 12rem; align-content: end; gap: .35rem; padding: var(--space-3); border-right: 1px solid var(--swm-border); border-bottom: 1px solid var(--swm-border); text-decoration: none; background: linear-gradient(145deg, rgb(23 19 28 / 58%), rgb(7 7 11 / 84%)); transition: background .2s ease, transform .2s ease; }
+  .number-card { display: grid; min-height: 12rem; align-content: end; gap: .35rem; padding: var(--space-3); border-right: 1px solid var(--swm-border); border-bottom: 1px solid var(--swm-border); text-decoration: none; background: linear-gradient(145deg, color-mix(in srgb, var(--swm-panel-raised) 58%, transparent), color-mix(in srgb, var(--swm-bg) 84%, transparent)); transition: background .2s ease, transform .2s ease; }
   .number-card:hover { background: rgb(169 136 83 / 10%); transform: translateY(-2px); }
   .number-card__number { color: var(--swm-gold); font-family: var(--font-display); font-size: 4.5rem; line-height: .8; }
   .number-card__title { color: var(--swm-ivory); font-family: var(--font-display); font-size: 1.55rem; }

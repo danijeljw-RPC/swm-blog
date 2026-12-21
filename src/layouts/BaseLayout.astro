@@ -26,6 +26,34 @@ const imageUrl = image ? new URL(image, site.url).toString() : undefined;
 <html lang={site.language}>
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const system = window.matchMedia("(prefers-color-scheme: light)");
+        let preference;
+        try {
+          preference = localStorage.getItem("swm-theme");
+        } catch { /* Storage may be disabled. */ }
+        function applyTheme() {
+          root.dataset.theme = preference === "light" || preference === "dark"
+            ? preference : system.matches ? "light" : "dark";
+        }
+        applyTheme();
+        system.addEventListener("change", applyTheme);
+        document.addEventListener("click", (event) => {
+          if (!event.target.closest("#theme-toggle")) return;
+          preference = root.dataset.theme === "light" ? "dark" : "light";
+          try {
+            localStorage.setItem("swm-theme", preference);
+          } catch { /* Keep the selection for this page. */ }
+          if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            document.startViewTransition(applyTheme);
+          } else {
+            applyTheme();
+          }
+        });
+      })();
+    </script>
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>

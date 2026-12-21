@@ -47,7 +47,7 @@ const { moon, variant = "home" } = Astro.props;
   h2 { margin: 0 0 .45rem; font-size: clamp(1.85rem, 4vw, 2.65rem); }
   .moon-card__summary { display: block; color: var(--swm-text-muted); font-size: .86rem; line-height: 1.55; }
   .moon-card__cta { display: block; margin-top: var(--space-2); color: var(--swm-gold-light); font-size: .76rem; font-weight: 600; }
-  .moon-card:hover { border-color: var(--swm-gold); background: linear-gradient(145deg, rgb(40 20 43 / 90%), rgb(7 7 11 / 94%)); }
+  .moon-card:hover { border-color: var(--swm-gold); background: linear-gradient(145deg, color-mix(in srgb, var(--swm-purple) 90%, transparent), color-mix(in srgb, var(--swm-bg) 94%, transparent)); }
   .moon-card--home { height: 100%; }
   .moon-card--daily { max-width: 65rem; margin: var(--space-4) auto 0; }
   @media (max-width: 34rem) {

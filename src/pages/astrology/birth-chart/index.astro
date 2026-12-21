@@ -130,7 +130,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
     border: 1px solid var(--swm-border);
     border-radius: var(--radius-small);
     background: var(--swm-panel-raised);
-    box-shadow: 0 1rem 2rem rgb(0 0 0 / 45%);
+    box-shadow: 0 1rem 2rem var(--swm-shadow);
   }
   .place-results :global(.place-option) {
     display: flex;
@@ -157,8 +157,8 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
   .chart-art { display: grid; place-items: center; padding: var(--space-3); border: 1px solid var(--swm-border-soft); background: radial-gradient(circle, rgb(169 136 83 / 10%), transparent 68%); }
   .chart-art :global(svg) { width: 100%; max-width: 32rem; height: auto; }
   .chart-art :global(.zodiac-outer) { fill: none; stroke: var(--swm-gold); stroke-width: 2; }
-  .chart-art :global(.aspect-inner) { fill: rgb(7 7 11 / 34%); stroke: var(--swm-border); stroke-width: 1.5; }
-  .chart-art :global(.house-line) { stroke: rgb(215 204 184 / 42%); stroke-width: 1.2; }
+  .chart-art :global(.aspect-inner) { fill: color-mix(in srgb, var(--swm-bg) 34%, transparent); stroke: var(--swm-border); stroke-width: 1.5; }
+  .chart-art :global(.house-line) { stroke: color-mix(in srgb, var(--swm-ivory) 42%, transparent); stroke-width: 1.2; }
   .chart-art :global(.house-number) { fill: var(--swm-gold-light); font-family: var(--font-sans); font-size: 1.15rem; }
   .chart-art :global(.aspect) { stroke-width: 2.8; opacity: .95; }
   .chart-art :global(.aspect-conjunction) { stroke: #ea7e24; }
@@ -176,18 +176,18 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
   .chart-summary :global(.section-heading h2), .chart-summary :global(.chart-legend h2) { margin: .15rem 0 .5rem; font-size: clamp(2rem, 5vw, 3.4rem); }
   .chart-summary :global(.section-heading > p:last-child) { margin: 0; color: var(--swm-text-muted); }
   .chart-summary :global(.headline-grid), .chart-summary :global(.placement-grid) { display: grid; gap: var(--space-2); }
-  .chart-summary :global(.headline-card), .chart-summary :global(.placement-card) { padding: var(--space-3); border: 1px solid var(--swm-border-soft); background: rgb(13 11 17 / 72%); }
+  .chart-summary :global(.headline-card), .chart-summary :global(.placement-card) { padding: var(--space-3); border: 1px solid var(--swm-border-soft); background: color-mix(in srgb, var(--swm-bg-soft) 72%, transparent); }
   .chart-summary :global(.headline-card > span) { color: var(--swm-gold); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
   .chart-summary :global(.headline-card > strong) { display: block; margin: .15rem 0 .55rem; color: var(--swm-ivory); font-family: var(--font-display); font-size: 1.65rem; font-weight: 500; }
   .chart-summary :global(.headline-card p), .chart-summary :global(.placement-card p), .chart-summary :global(.aspect-list p) { margin: 0; color: var(--swm-text-muted); font-size: .86rem; }
-  .chart-summary :global(.chart-legend) { display: grid; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--swm-border); background: linear-gradient(150deg, rgb(23 19 28 / 88%), rgb(7 7 11 / 92%)); }
+  .chart-summary :global(.chart-legend) { display: grid; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--swm-border); background: linear-gradient(150deg, color-mix(in srgb, var(--swm-panel-raised) 88%, transparent), color-mix(in srgb, var(--swm-bg) 92%, transparent)); }
   .chart-summary :global(.chart-legend ul) { display: grid; gap: .7rem; margin: 0; padding: 0; list-style: none; }
   .chart-summary :global(.chart-legend li) { display: grid; grid-template-columns: 2rem 5rem 1fr; align-items: center; gap: .65rem; color: var(--swm-text-muted); font-size: .78rem; }
   .chart-summary :global(.chart-legend strong) { color: var(--swm-ivory); }
   .chart-summary :global(.legend-key) { width: 1.5rem; height: 1px; background: var(--swm-ivory); }
   .chart-summary :global(.legend-key--planet) { width: .7rem; height: .7rem; margin-left: .4rem; border-radius: 50%; background: var(--swm-ivory); }
   .chart-summary :global(.legend-key--sign) { height: .7rem; border: 1px solid var(--swm-gold); background: transparent; }
-  .chart-summary :global(.legend-key--house) { background: rgb(215 204 184 / 45%); }
+  .chart-summary :global(.legend-key--house) { background: color-mix(in srgb, var(--swm-ivory) 45%, transparent); }
   .chart-summary :global(.legend-key--orange) { background: #ea7e24; }
   .chart-summary :global(.legend-key--blue) { background: #257ee0; }
   .chart-summary :global(.legend-key--red) { background: #dc303e; }
@@ -204,7 +204,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
   .chart-summary :global(.aspect-list strong), .chart-summary :global(.aspect-list small) { display: block; }
   .chart-summary :global(.aspect-list small) { margin: .1rem 0 .4rem; color: var(--swm-gold); font-size: .7rem; }
   .chart-summary :global(.empty-aspects) { color: var(--swm-text-muted); font-size: .78rem; }
-  .chart-summary :global(.technical-details) { padding: var(--space-3); border: 1px solid var(--swm-border-soft); background: rgb(13 11 17 / 72%); }
+  .chart-summary :global(.technical-details) { padding: var(--space-3); border: 1px solid var(--swm-border-soft); background: color-mix(in srgb, var(--swm-bg-soft) 72%, transparent); }
   .chart-summary :global(.technical-details summary) { color: var(--swm-ivory); font-family: var(--font-display); font-size: 1.35rem; cursor: pointer; }
   .chart-summary :global(.technical-meta) { display: grid; gap: .4rem; margin-block: var(--space-3); }
   .chart-summary :global(.technical-meta p) { display: grid; grid-template-columns: 8rem 1fr; margin: 0; color: var(--swm-text-muted); font-size: .78rem; }
