@@ -11,7 +11,7 @@ export const platforms = {
   stitcher: { label: "Stitcher", url: podcast.platforms.stitcher },
   tunein: { label: "TuneIn", url: podcast.platforms.tunein },
   youtubeMusic: { label: "YouTube Music", url: "" },
-  amazonMusic: { label: "Amazon Music / Audible", url: podcast.platforms.amazonMusic },
+  amazonMusic: { label: "Amazon Music", url: podcast.platforms.amazonMusic },
   iheart: { label: "iHeartRadio", url: podcast.platforms.iheart },
   pocketCasts: { label: "Pocket Casts", url: podcast.platforms.pocketCasts },
   castbox: { label: "Castbox", url: "" },

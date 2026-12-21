@@ -18,7 +18,7 @@ export const podcast = {
     tunein: "https://tunein.com/radio/p4886180",
     stitcher: "https://www.stitcher.com/show/1127203",
     pandora: "https://www.pandora.com/podcast/sisters-with-mirrors/PC:1001127203",
-    amazonMusic: "",
+    amazonMusic: "https://music.amazon.com/podcasts/60a03c59-1add-4907-b5d3-bf70c5a4aa46",
     iheart: "",
     pocketCasts: "",
     youtube: "https://www.youtube.com/channel/UCrz5bULmfk2URjrlzYPxYjQ",
