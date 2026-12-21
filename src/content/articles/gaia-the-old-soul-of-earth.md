@@ -1,7 +1,7 @@
 ---
 title: "Gaia Was Here Before She Was Our Mother"
 slug: "gaia-the-old-soul-of-earth"
-publishedAt: 2026-12-21
+publishedAt: 2026-12-06
 draft: false
 excerpt: "If Earth is an old soul, what did she experience before there was anyone here to call her Mother?"
 description: "Gaia as Earth, mother and ancient soul, explored through planetary time, the Gaia hypothesis and a practice of attention to one place."

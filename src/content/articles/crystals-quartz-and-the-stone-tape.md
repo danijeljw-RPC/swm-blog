@@ -1,7 +1,7 @@
 ---
 title: "A Beginner’s Guide to Crystals, Charging and the Ghosts in Quartz"
 slug: "crystals-quartz-and-the-stone-tape"
-publishedAt: 2026-12-21
+publishedAt: 2026-11-27
 draft: false
 excerpt: "Which crystal should you take home? A practical guide from the first handful of quartz to the possibility that a house remembers."
 description: "Choose, cleanse and recharge crystals safely. Explore quartz, scrying, spiritual practice and the Stone Tape theory of residual hauntings."
