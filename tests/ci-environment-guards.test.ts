@@ -21,7 +21,7 @@ for (const [environment, rejectedBranch] of [
       });
       assert.equal(result.status, 0, result.stderr);
       assert.match(result.stdout, new RegExp(`${environment.toUpperCase()} ${operation} refused for branch '${rejectedBranch}'`));
-      assert.doesNotMatch(result.stdout + result.stderr, /npm ci|astro build|wrangler/);
+      assert.doesNotMatch(result.stdout + result.stderr, /npm ci|astro build|cf build|cf deploy|wrangler/);
     });
 
   }

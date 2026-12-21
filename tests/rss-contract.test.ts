@@ -58,3 +58,33 @@ test("RSS serialization includes only episodes with complete enclosures", () => 
   assert.match(xml, /<itunes:episode>4<\/itunes:episode>/);
   assert.doesNotMatch(xml, /Missing audio/);
 });
+
+test("RSS serialization emits channel artwork, nested category and explicit flag", () => {
+  const xml = serializePodcastRss(
+    {
+      ...channel,
+      artwork: "https://example.com/images/cover.jpg?v=1&x=2",
+      categories: [{ text: "Religion & Spirituality", subcategory: "Spirituality" }],
+      explicit: true,
+    },
+    [],
+  );
+  assert.match(xml, /<itunes:image href="https:\/\/example\.com\/images\/cover\.jpg\?v=1&amp;x=2" \/>/);
+  assert.match(
+    xml,
+    /<itunes:category text="Religion &amp; Spirituality">\s*<itunes:category text="Spirituality" \/>\s*<\/itunes:category>/,
+  );
+  assert.match(xml, /<itunes:explicit>true<\/itunes:explicit>/);
+});
+
+test("RSS serialization emits a top-level category without a subcategory", () => {
+  const xml = serializePodcastRss({ ...channel, categories: [{ text: "Education" }] }, []);
+  assert.match(xml, /<itunes:category text="Education" \/>/);
+});
+
+test("RSS serialization omits artwork, category and explicit when unset", () => {
+  const xml = serializePodcastRss(channel, []);
+  assert.doesNotMatch(xml, /<itunes:image/);
+  assert.doesNotMatch(xml, /<itunes:category/);
+  assert.doesNotMatch(xml, /<itunes:explicit/);
+});

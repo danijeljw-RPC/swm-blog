@@ -15,10 +15,11 @@ export async function GET() {
       description: podcast.description,
       language: podcast.language,
       author: podcast.author,
-      artwork: podcast.artwork,
+      artwork: podcast.artwork ? new URL(podcast.artwork, site.url).toString() : undefined,
       ownerName: podcast.ownerName,
       ownerEmail: podcast.ownerEmail,
       explicit: podcast.explicit,
+      categories: podcast.categories,
     },
     episodes,
   );

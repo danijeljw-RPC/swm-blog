@@ -3,10 +3,14 @@ export const podcast = {
   author: "DJ & Warren",
   description: "Weekly podcast and videocast articles from Sisters with Mirrors.",
   language: "en-AU",
-  artwork: "",
+  /** Site-relative path; the RSS route turns it into an absolute URL. */
+  artwork: "/images/branding/swm-podcast-cover.jpg",
   ownerName: "Sisters with Mirrors",
   ownerEmail: "hello@repasscloud.com",
-  explicit: null as boolean | null,
+  explicit: true,
+  categories: [
+    { text: "Religion & Spirituality", subcategory: "Spirituality" },
+  ],
   platforms: {
     spotify: "",
     applePodcasts: "",

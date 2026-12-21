@@ -29,6 +29,12 @@ interface RssChannel {
   ownerName?: string;
   ownerEmail?: string;
   explicit?: boolean | null;
+  categories?: readonly RssCategory[];
+}
+
+interface RssCategory {
+  text: string;
+  subcategory?: string;
 }
 
 interface RssEpisode {
@@ -91,6 +97,11 @@ export function serializePodcastRss(
   const owner = channel.ownerName && channel.ownerEmail
     ? `\n    <itunes:owner>\n      <itunes:name>${escapeXml(channel.ownerName)}</itunes:name>\n      <itunes:email>${escapeXml(channel.ownerEmail)}</itunes:email>\n    </itunes:owner>`
     : "";
+  const categories = (channel.categories ?? []).map(({ text, subcategory }) =>
+    subcategory
+      ? `\n    <itunes:category text="${escapeXml(text)}">\n      <itunes:category text="${escapeXml(subcategory)}" />\n    </itunes:category>`
+      : `\n    <itunes:category text="${escapeXml(text)}" />`,
+  ).join("");
   const explicit = typeof channel.explicit === "boolean"
     ? `\n    <itunes:explicit>${channel.explicit ? "true" : "false"}</itunes:explicit>`
     : "";
@@ -107,7 +118,7 @@ export function serializePodcastRss(
     <language>${escapeXml(channel.language)}</language>
     <atom:link href="${escapeXml(channel.selfUrl)}" rel="self" type="application/rss+xml" />
     <itunes:author>${escapeXml(channel.author ?? channel.title)}</itunes:author>
-    <itunes:type>episodic</itunes:type>${artwork}${owner}${explicit}${items.join("")}
+    <itunes:type>episodic</itunes:type>${artwork}${categories}${owner}${explicit}${items.join("")}
   </channel>
 </rss>
 `;

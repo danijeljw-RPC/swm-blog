@@ -1,12 +1,103 @@
 ---
 import hosts from "../../data/hosts.json";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+
 const host = hosts.find(({ id }) => id === "warren")!;
 ---
-<BaseLayout title={host.name} description={`${host.name}, ${host.role} of Sisters with Mirrors.`}>
-  <section class="page-section site-container profile">
+
+<BaseLayout
+  title={host.name}
+  description="Meet Warren, co-host of Sisters with Mirrors: travel-tech entrepreneur, medium and endlessly curious explorer of spirit guides, galactic families and the afterlife."
+>
+  <section class="page-section site-container profile-hero">
     <div class="monogram" aria-hidden="true">W</div>
-    <div><p class="role">{host.role}</p><h1>{host.name}</h1><p class="fixture-notice">Profile placeholder</p><p>Biography, portrait and profile links have not yet been supplied. This page is ready for those materials without substituting invented details.</p><a href="/hosts/">View both hosts</a></div>
+    <div class="introduction">
+      <p class="role">{host.role} · Sisters with Mirrors</p>
+      <h1>{host.name}</h1>
+      <p class="lede">{host.shortBio}</p>
+      <p class="signature">Not special. Just another soul here with you, navigating this life.</p>
+    </div>
   </section>
+
+  <article class="site-container biography">
+    <section aria-labelledby="about-warren">
+      <p class="eyebrow">About the host</p>
+      <h2 id="about-warren">About Warren</h2>
+      <p>In “normal” human terms 😄 I work in travel. These days I’m an entrepreneur making waves in the travel industry, building technology that promotes the human values of Connection, Care and Creativity.</p>
+      <p>Before becoming an entrepreneur, I spent 13 years with a travel tech company in New Zealand. Before that, I worked for travel management companies, looking after large corporations and all of their travel needs. Now I live in Sydney with my partner, right next to the Opera House.</p>
+    </section>
+
+    <section aria-labelledby="wake-up-call">
+      <h2 id="wake-up-call">The wake-up call</h2>
+      <p>The pandemic was the first alarm bell that woke me up. I started reading up on astrology, which led me to tarot and oracle cards, then to spirit guides, then to ancient civilisations and, most recently, to our galactic families: star seeds and light workers.</p>
+      <p>Looking back, the signs were there long before that. When I was younger, I had dreams that went on to become reality. As an adult, I’ve had psychic and mediumship experiences, contacting people’s loved ones who have passed, including my own. Oh, and an ET. A Pleiadian!</p>
+      <p>I was raised Christian and grew up with friends who were Muslim and Hindu, and I was always fascinated by the afterlife and by other religions. What I’m learning now is that everything is connected, and that I am the main character in my story. Just like you are in yours.</p>
+    </section>
+
+    <section aria-labelledby="anything-but-normal">
+      <h2 id="anything-but-normal">Anything that is NOT normal</h2>
+      <p>That’s what I’m drawn to. I love exploration, both externally and internally, and learning about existence itself. Seeing the WHY and then applying the HOW is where the fun is.</p>
+      <p>Take spirit guides. I’ll learn about them and how they impact our lives, then test it out for my own. Fun and exciting, all at the same time.</p>
+    </section>
+
+    <section aria-labelledby="on-the-show">
+      <h2 id="on-the-show">On Sisters with Mirrors</h2>
+      <p>I believe my curiosity about life is something that helps raise the vibration. I’m always asking the question that might help someone get to their own understanding of their own why.</p>
+      <p>I wholeheartedly believe we are the creators of our universe, and helping people feel empowered to understand that is worth educating the masses on. Putting the mirror up to ourselves, so we can truly see who we are and lift the veil of illusion: that’s what excites me about Sisters with Mirrors. And being fabulous at the same time. SLAY!</p>
+    </section>
+
+    <section aria-labelledby="dropping-the-weights">
+      <h2 id="dropping-the-weights">Dropping the weights</h2>
+      <p>I have dealt with so much death in my life I could write a thesis on it. Healing from the wounds of childhood is not something people want to do. Healing is hard. But I’m “living” proof: the more I heal, the lighter, more fulfilled and more empowered I feel to take on this reality game called “Life on Earth”.</p>
+      <p>Many of us, myself included, carry so much shame and guilt passed on through generational trauma. I decided I didn’t want to carry it anymore. So I let go. My back was getting tired! As soon as I dropped the weights—Bam!—life started getting amazing.</p>
+      <p>I want that for our listeners. I want people to feel empowered to find their authentic selves.</p>
+    </section>
+
+    <aside class="quick-facts framed-panel" aria-labelledby="quick-facts">
+      <div>
+        <p class="eyebrow">Behind the mirror</p>
+        <h2 id="quick-facts">A little more Warren</h2>
+        <p>Known as Puppy to my partner, because I’m a reincarnated Labrador always searching for the next snack.</p>
+      </div>
+      <dl>
+        <div><dt>Star sign</dt><dd>Aquarius</dd></div>
+        <div><dt>Element</dt><dd>Air</dd></div>
+        <div><dt>Planet</dt><dd>Mercury</dd></div>
+        <div><dt>Tarot or astrology</dt><dd>Tarot</dd></div>
+        <div><dt>Ghosts or aliens</dt><dd>Mothership is calling 🛸</dd></div>
+        <div><dt>Logic or intuition</dt><dd>Logical intuition</dd></div>
+        <div><dt>Plan or improvise</dt><dd>Plan to improvise</dd></div>
+        <div><dt>Sunrise or midnight</dt><dd>Early bird</dd></div>
+        <div><dt>Coffee or tea</dt><dd>Tea, to calm</dd></div>
+        <div><dt>Cats or dogs</dt><dd>Elephants and birds!</dd></div>
+        <div><dt>Weakness</dt><dd>KFC and butter</dd></div>
+        <div><dt>Catchphrase</dt><dd>SLAY!</dd></div>
+      </dl>
+    </aside>
+
+    <a class="back-link" href="/hosts/">← Meet both hosts</a>
+  </article>
 </BaseLayout>
-<style>.profile { display: grid; gap: var(--space-5); max-width: 65rem; } .monogram { display: grid; min-height: 22rem; place-items: center; border: 1px solid var(--swm-border); color: var(--swm-gold); font-family: var(--font-display); font-size: 10rem; background: radial-gradient(circle, var(--swm-purple), var(--swm-bg)); } .role { color: var(--swm-gold-light); } @media (min-width: 52rem) { .profile { grid-template-columns: minmax(18rem, .8fr) 1fr; align-items: center; } }</style>
+
+<style>
+  .profile-hero { display: grid; gap: var(--space-5); max-width: 65rem; align-items: center; }
+  .monogram { display: grid; min-height: 22rem; place-items: center; border: 1px solid var(--swm-border); color: var(--swm-gold); font-family: var(--font-display); font-size: 10rem; background: radial-gradient(circle, var(--swm-purple), var(--swm-bg)); }
+  .role, .eyebrow { color: var(--swm-gold-light); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; }
+  .lede { max-width: 38rem; color: var(--swm-ivory); font-size: clamp(1.15rem, 2vw, 1.4rem); }
+  .signature { margin-bottom: 0; color: var(--swm-text-muted); font-style: italic; }
+  .biography { width: min(calc(100% - 2rem), 48rem); padding-bottom: var(--space-7); }
+  .biography > section { padding-block: var(--space-4); border-top: 1px solid var(--swm-border-soft); }
+  .biography h2 { font-size: clamp(2rem, 5vw, 3.25rem); }
+  .quick-facts { display: grid; gap: var(--space-4); margin-block: var(--space-5); padding: var(--space-5); }
+  .quick-facts > * { position: relative; z-index: 1; }
+  .quick-facts dl { display: grid; gap: 0; margin: 0; }
+  .quick-facts dl div { display: grid; grid-template-columns: minmax(8rem, .8fr) 1fr; gap: var(--space-2); padding-block: .7rem; border-top: 1px solid var(--swm-border-soft); }
+  .quick-facts dt { color: var(--swm-text-muted); }
+  .quick-facts dd { margin: 0; color: var(--swm-ivory); }
+  .back-link { display: inline-block; margin-top: var(--space-3); }
+  @media (min-width: 52rem) {
+    .profile-hero { grid-template-columns: minmax(18rem, .8fr) 1fr; }
+    .quick-facts { grid-template-columns: .8fr 1.2fr; }
+  }
+  @media (max-width: 34rem) { .quick-facts dl div { grid-template-columns: 1fr; gap: 0; } }
+</style>

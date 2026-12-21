@@ -8,16 +8,18 @@ if [ -n "$BRANCH" ] && [ "$BRANCH" != "dev" ]; then
   exit 0
 fi
 
-CONFIG="dist/server/wrangler.json"
+OUTPUT=".cloudflare/output/v1"
 node -e '
   const fs = require("node:fs");
-  const config = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
-  const d1 = config.d1_databases?.find((item) => item.binding === "SUBMISSIONS_DB");
-  const session = config.kv_namespaces?.find((item) => item.binding === "SESSION");
-  if (config.name !== "swm-blog-dev" || d1?.database_id !== "f73f4f7b-6b95-4ed3-8f2b-bfd990abf8f1" || session?.id !== "f4302848b90b4fdf8d6ba56853dfc59e") {
-    throw new Error("DEV generated Wrangler configuration does not match the DEV deployment contract");
+  const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
+  const output = read(process.argv[1] + "/config.json");
+  const worker = read(process.argv[1] + "/workers/default/worker.config.json");
+  const d1 = worker.env?.SUBMISSIONS_DB;
+  const session = worker.env?.SESSION;
+  if (output.buildContext?.mode !== "dev" || worker.name !== "swm-blog-dev" || d1?.type !== "d1" || d1.id !== "f73f4f7b-6b95-4ed3-8f2b-bfd990abf8f1" || session?.type !== "kv" || session.id !== "f4302848b90b4fdf8d6ba56853dfc59e") {
+    throw new Error("DEV build output does not match the DEV deployment contract");
   }
-' "$CONFIG"
+' "$OUTPUT"
 
 echo "Deploying Sisters with Mirrors DEV"
-npx wrangler deploy --config "$CONFIG"
+npx cf deploy --prebuilt --mode dev
