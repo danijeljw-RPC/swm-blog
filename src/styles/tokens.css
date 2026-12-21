@@ -1,4 +1,8 @@
 :root {
+  --swm-shadow: rgb(0 0 0 / 45%);
+  --swm-error-bg: rgb(77 28 35 / 42%);
+  --swm-glow: 77 29 76;
+  --swm-edge: 49 27 48;
   --swm-bg: #07070b;
   --swm-bg-soft: #0d0b11;
   --swm-panel: #111017;
@@ -26,4 +30,26 @@
   --swm-max-width: 77.5rem;
   --border-thin: 1px;
   --radius-small: 0.25rem;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --swm-bg: #f7f3eb;
+  --swm-bg-soft: #fcf8f1;
+  --swm-panel: #fffcf6;
+  --swm-panel-raised: #fffefa;
+  --swm-gold: #89632f;
+  --swm-gold-light: #77501f;
+  --swm-ivory: #422f40;
+  --swm-text: #29232a;
+  --swm-text-muted: #685b63;
+  --swm-border: rgb(137 99 47 / 55%);
+  --swm-border-soft: rgb(91 60 61 / 19%);
+  --swm-purple: #ede3ef;
+  --swm-purple-soft: #f2eaf1;
+  --swm-danger: #913745;
+  --swm-error-bg: #f7e3df;
+  --swm-shadow: rgb(64 39 22 / 14%);
+  --swm-glow: 219 195 222;
+  --swm-edge: 234 211 176;
 }

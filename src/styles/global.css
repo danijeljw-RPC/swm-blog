@@ -21,9 +21,9 @@ body {
   font-size: 1rem;
   line-height: 1.7;
   background:
-    radial-gradient(ellipse at 50% -10%, rgb(77 29 76 / 36%), transparent 42rem),
-    radial-gradient(ellipse at -8% 45%, rgb(49 27 48 / 24%), transparent 30rem),
-    radial-gradient(ellipse at 108% 60%, rgb(49 27 48 / 20%), transparent 31rem),
+    radial-gradient(ellipse at 50% -10%, rgb(var(--swm-glow) / 36%), transparent 42rem),
+    radial-gradient(ellipse at -8% 45%, rgb(var(--swm-edge) / 24%), transparent 30rem),
+    radial-gradient(ellipse at 108% 60%, rgb(var(--swm-edge) / 20%), transparent 31rem),
     var(--swm-bg);
 }
 
@@ -146,7 +146,7 @@ ol {
 .framed-panel {
   position: relative;
   border: 1px solid var(--swm-border);
-  background: linear-gradient(145deg, rgb(23 19 28 / 88%), rgb(7 7 11 / 92%));
+  background: linear-gradient(145deg, color-mix(in srgb, var(--swm-panel-raised) 88%, transparent), color-mix(in srgb, var(--swm-bg) 92%, transparent));
 }
 
 .framed-panel::after {
@@ -190,5 +190,15 @@ ol {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+:root[data-theme="light"] .framed-panel {
+  box-shadow: 0 0.5rem 1.6rem rgb(64 39 22 / 6%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: 180ms;
   }
 }

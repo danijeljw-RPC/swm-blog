@@ -25,7 +25,7 @@ const displaySymbol = `${symbol}\uFE0E`;
 </a>
 
 <style>
-  .reference-card { display: grid; min-height: 21rem; overflow: hidden; border: 1px solid var(--swm-border-soft); color: var(--swm-text); text-decoration: none; background: rgb(13 11 17 / 72%); grid-template-rows: 11rem 1fr; }
+  .reference-card { display: grid; min-height: 21rem; overflow: hidden; border: 1px solid var(--swm-border-soft); color: var(--swm-text); text-decoration: none; background: color-mix(in srgb, var(--swm-bg-soft) 72%, transparent); grid-template-rows: 11rem 1fr; }
   .card-art { position: relative; display: grid; overflow: hidden; place-items: center; border-bottom: 1px solid var(--swm-border-soft); background: radial-gradient(circle, rgb(169 136 83 / 15%), transparent 64%); }
   .card-art::after { position: absolute; width: 8rem; height: 8rem; border: 1px solid rgb(169 136 83 / 22%); border-radius: 50%; content: ""; }
   img { position: relative; z-index: 1; width: 8.5rem; height: 8.5rem; object-fit: contain; transition: transform 320ms ease; }
@@ -35,6 +35,6 @@ const displaySymbol = `${symbol}\uFE0E`;
   .card-copy > p:not(.card-symbol) { margin: 0 0 var(--space-2); color: var(--swm-text-muted); font-size: .86rem; line-height: 1.55; }
   small { align-self: end; color: var(--swm-gold-light); font-size: .68rem; }
   .reference-card:hover img { transform: scale(1.045); }
-  .reference-card:hover { border-color: var(--swm-border); background: rgb(23 19 28 / 78%); }
+  .reference-card:hover { border-color: var(--swm-border); background: color-mix(in srgb, var(--swm-panel-raised) 78%, transparent); }
   @media (prefers-reduced-motion: reduce) { img { transition: none; } }
 </style>

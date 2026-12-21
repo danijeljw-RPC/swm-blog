@@ -27,7 +27,7 @@ test("RSS serialization includes only episodes with complete enclosures", () => 
       title: "One & Only",
       slug: "one-only",
       episode: 4,
-      podcast: { season: 1 },
+      podcast: { season: 2 },
       description: "Episode <description>",
       publishedAt: new Date("2026-09-10T00:00:00Z"),
       duration: "56:27",
@@ -52,11 +52,12 @@ test("RSS serialization includes only episodes with complete enclosures", () => 
 
   const xml = serializePodcastRss(channel, [complete, incomplete]);
   assert.match(xml, /<title>One &amp; Only<\/title>/);
-  assert.match(xml, /<guid isPermaLink="true">https:\/\/example\.com\/episodes\/s01e004-one-only\/<\/guid>/);
-  assert.match(xml, /<link>https:\/\/example\.com\/episodes\/s01e004-one-only\/<\/link>/);
+  assert.match(xml, /<guid isPermaLink="true">https:\/\/example\.com\/episodes\/s02e004-one-only\/<\/guid>/);
+  assert.match(xml, /<link>https:\/\/example\.com\/episodes\/s02e004-one-only\/<\/link>/);
   assert.match(xml, /<pubDate>Thu, 10 Sep 2026 00:00:00 GMT<\/pubDate>/);
   assert.match(xml, /<enclosure url="https:\/\/media\.example\/audio\.mp3\?x=1&amp;y=2" length="2048" type="audio\/mpeg" \/>/);
   assert.match(xml, /<itunes:duration>56:27<\/itunes:duration>/);
+  assert.match(xml, /<itunes:season>2<\/itunes:season>/);
   assert.match(xml, /<itunes:episode>4<\/itunes:episode>/);
   assert.doesNotMatch(xml, /Missing audio/);
 });

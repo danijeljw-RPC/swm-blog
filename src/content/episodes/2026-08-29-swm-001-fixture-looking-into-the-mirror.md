@@ -24,7 +24,7 @@ tags:
   - collective-consciousness
 heroImage: "/images/episodes/introduction-to-sisters-with-mirrors-mirrors-water-the-art-of-letting-go.svg"
 heroImageAlt: "Mystical title card for Introduction to Sisters with Mirrors, featuring an abstract mirrored motif"
-duration: "50:49"
+duration: "50:50"
 audio:
   url: "/podcasts/season-01/episode-001/sisters-with-mirrors-s01e001.mp3"
   mimeType: "audio/mpeg"

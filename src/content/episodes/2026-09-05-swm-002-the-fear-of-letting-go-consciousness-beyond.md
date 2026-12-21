@@ -23,7 +23,7 @@ tags:
   - spiritual-growth
 heroImage: "/images/episodes/the-fear-of-letting-go-consciousness-beyond-letting-go-higher-consciousness-alien-life.svg"
 heroImageAlt: "Abstract celestial title card for The Fear of Letting Go & Consciousness Beyond"
-duration: "56:41"
+duration: "56:40"
 audio:
   url: "/podcasts/season-01/episode-002/sisters-with-mirrors-s01e002.mp3"
   mimeType: "audio/mpeg"
