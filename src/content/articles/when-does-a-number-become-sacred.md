@@ -1,7 +1,7 @@
 ---
 title: "When Does a Number Become Sacred?"
 slug: "when-does-a-number-become-sacred"
-publishedAt: 2026-12-21
+publishedAt: 2026-12-18
 draft: false
 excerpt: "Nine keeps turning up. So do 27, 11 and 2. What changes when we choose a number, recognise it or reduce it?"
 description: "Work through the numerology of 27 and 2027, explore repeating numbers and create a personal number journal."

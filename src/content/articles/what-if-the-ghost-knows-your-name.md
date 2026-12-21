@@ -1,7 +1,7 @@
 ---
 title: "What If the Ghost Knows Your Name?"
 slug: "what-if-the-ghost-knows-your-name"
-publishedAt: 2026-12-21
+publishedAt: 2026-12-20
 draft: false
 excerpt: "A footstep can be a frightening noise or the sound you’ve most wanted to hear. Sometimes it’s both."
 description: "Explore ghost stories, sensed presences, grief and the difference between an apparent visitor and a repeating scene."
