@@ -21,19 +21,48 @@ function categoryLabel(item: SubmissionListItem): string {
       return "Story";
   }
 }
+
+const dateFormatter = new Intl.DateTimeFormat("en-AU", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "Australia/Sydney",
+});
+const timeFormatter = new Intl.DateTimeFormat("en-AU", {
+  hour: "numeric",
+  minute: "2-digit",
+  timeZone: "Australia/Sydney",
+});
+
+function formatDate(value: string): string {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? value : dateFormatter.format(date);
+}
+
+function formatTitle(value: string): string {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? value : `${dateFormatter.format(date)}, ${timeFormatter.format(date)}`;
+}
 ---
 
-<div class="admin-list">
+<ul class="admin-list">
   {items.map((item) => (
-    <a class="admin-list__row" href={`/admin/submissions/${item.publicReference}/`}>
-      <span>{item.publicReference}</span>
-      <span>{categoryLabel(item)}</span>
-      <span>
-        <strong>{item.displayIdentity}</strong>
-        <span class="admin-list__excerpt">{item.excerpt}</span>
-      </span>
-      <time datetime={item.createdAt}>{new Date(item.createdAt).toLocaleDateString()}</time>
-      <StatusBadge status={item.status} />
-    </a>
+    <li>
+      <a
+        class:list={["admin-list__row", { "admin-list__row--new": item.status === "new" }]}
+        href={`/admin/submissions/${item.publicReference}/`}
+      >
+        <div class="admin-list__head">
+          <strong class="admin-list__name">{item.displayIdentity}</strong>
+          <span class="admin-list__type">{categoryLabel(item)}</span>
+          <span class="admin-list__meta">
+            <time datetime={item.createdAt} title={formatTitle(item.createdAt)}>{formatDate(item.createdAt)}</time>
+            <StatusBadge status={item.status} />
+          </span>
+        </div>
+        {item.excerpt && <p class="admin-list__excerpt">{item.excerpt}</p>}
+        <span class="admin-list__reference">{item.publicReference}</span>
+      </a>
+    </li>
   ))}
-</div>
+</ul>
