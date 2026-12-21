@@ -28,9 +28,9 @@ duration: "50:49"
 audio:
   url: "/podcasts/season-01/episode-001/sisters-with-mirrors-s01e001.mp3"
   mimeType: "audio/mpeg"
-  bytes: 54402989
+  bytes: 73206314
 video:
-  youtube: "https://youtu.be/jF7ZY6hqtP0"
+  youtube: "https://youtu.be/fuE0tMqEHVE"
   spotify: null
 podcast:
   guid: "https://sisterswithmirrors.com/episodes/introduction-to-sisters-with-mirrors/"

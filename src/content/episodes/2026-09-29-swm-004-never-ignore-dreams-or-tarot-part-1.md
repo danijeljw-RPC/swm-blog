@@ -34,7 +34,7 @@ audio:
   mimeType: "audio/mpeg"
   bytes: 91796115
 video:
-  youtube: "https://youtu.be/qJKoj9Z4apk"
+  youtube: "https://youtu.be/tVYV02l5ShY"
   spotify: null
 podcast:
   guid: "https://sisterswithmirrors.com/episodes/never-ignore-dreams-or-tarot-part-1/"
