@@ -12,11 +12,15 @@ export const podcast = {
     { text: "Religion & Spirituality", subcategory: "Spirituality" },
   ],
   platforms: {
-    spotify: "",
-    applePodcasts: "",
+    spotify: "https://open.spotify.com/show/18hphx7WKBJQEB0y4rGgQL",
+    applePodcasts: "https://podcasts.apple.com/us/podcast/sisters-with-mirrors/id6850426229",
+    deezer: "https://www.deezer.com/en/show/1003916281",
+    tunein: "https://tunein.com/radio/p4886180",
+    stitcher: "https://www.stitcher.com/show/1127203",
+    pandora: "https://www.pandora.com/podcast/sisters-with-mirrors/PC:1001127203",
     amazonMusic: "",
     iheart: "",
     pocketCasts: "",
-    youtube: "",
+    youtube: "https://www.youtube.com/channel/UCrz5bULmfk2URjrlzYPxYjQ",
   },
 } as const;

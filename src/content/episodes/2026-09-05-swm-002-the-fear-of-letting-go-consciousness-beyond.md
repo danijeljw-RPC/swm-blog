@@ -30,7 +30,7 @@ audio:
   bytes: 54402989
 video:
   youtube: "https://youtu.be/jF7ZY6hqtP0"
-  spotify: null
+  spotify: "https://open.spotify.com/episode/7wAQaBP7ZdQJflwiQCvtg7?si=ZPs3QPDLRViC-1Rod6eR4Q"
 podcast:
   guid: "https://sisterswithmirrors.com/episodes/the-fear-of-letting-go-consciousness-beyond/"
   season: 1

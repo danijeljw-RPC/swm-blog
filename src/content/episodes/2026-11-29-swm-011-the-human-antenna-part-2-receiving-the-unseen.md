@@ -22,7 +22,7 @@ audio:
   bytes: 106831888
 video:
   youtube: "https://youtu.be/872r1kfr7WY"
-  spotify: null
+  spotify: "https://open.spotify.com/episode/7FIRPYLNoq3ZB52OfFGR1O?si=uCcOUWCIRAWjxnjmlaVBeA"
 podcast:
   guid: "f41ab59c-9c9a-438e-80dd-7091edcdfaea"
   season: 1

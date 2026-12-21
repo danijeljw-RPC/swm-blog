@@ -1,25 +1,39 @@
 ---
-import SectionHeading from "../../components/common/SectionHeading.astro";
+import DirectoryBadge from "../../components/episodes/DirectoryBadge.astro";
+import SpotifyBadge from "../../components/episodes/SpotifyBadge.astro";
+import YouTubeBadge from "../../components/episodes/YouTubeBadge.astro";
 import { platforms } from "../../config/platforms";
-import { podcast } from "../../config/podcast";
+import CelestialMark from "../../components/common/CelestialMark.astro";
 import { site } from "../../config/site";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getConfiguredPlatforms, isExternalUrl } from "../../utils/links";
+import { getConfiguredPlatforms } from "../../utils/links";
 const configured = getConfiguredPlatforms(platforms);
 const rssUrl = new URL(site.rssPath, site.url).toString();
-const categoryLabels = podcast.categories.map(({ text, subcategory }) => (subcategory ? `${text} › ${subcategory}` : text));
+const directories = configured.filter(({ id }) => !["rss", "blogRss", "spotify", "youtube"].includes(id));
 ---
 <BaseLayout title="Listen" description="Listen to Sisters with Mirrors and copy the first-party podcast RSS feed.">
   <section class="page-section site-container listen-page">
-    <SectionHeading title="Listen to Sisters with Mirrors" introduction="Podcast directory links will appear here as soon as their exact show URLs are supplied." />
-    {categoryLabels.length > 0 && <p class="podcast-category">{categoryLabels.join(" · ")}</p>}
-    <div class="platforms">
-      {configured.map((platform) => <a class="framed-panel" href={platform.url} target={isExternalUrl(platform.url) ? "_blank" : undefined} rel={isExternalUrl(platform.url) ? "noopener noreferrer" : undefined}><span>{platform.label}</span><small>{platform.id === "rss" ? "First-party feed" : "Open platform"}</small></a>)}
-    </div>
-    <section class="rss-panel framed-panel" aria-labelledby="rss-heading">
-      <div><p>Permanent feed</p><h2 id="rss-heading">Podcast RSS</h2><a href={site.rssPath}>{rssUrl}</a></div>
-      <button class="button button--quiet" type="button" data-copy-rss={rssUrl} hidden>Copy RSS feed</button>
+    <header>
+      <CelestialMark variant="star" />
+      <h1>Listen to Sisters with Mirrors</h1>
+      <p>Listen on Spotify or watch the show on YouTube.</p>
+    </header>
+    <nav class="channels" aria-label="Podcast channels">
+      {platforms.spotify.url && <SpotifyBadge url={platforms.spotify.url} />}
+      {platforms.youtube.url && <YouTubeBadge url={platforms.youtube.url} />}
+    </nav>
+    <nav class="directories" aria-label="Podcast directories">
+      {directories.map((platform) => <DirectoryBadge {...platform} />)}
+    </nav>
+    <section class="feeds" aria-labelledby="rss-heading">
+      <h2 id="rss-heading">Prefer another podcast app?</h2>
+      <p>Copy the RSS feed and paste it into your app to follow the show.</p>
+      <div class="feed-actions">
+        <a href={site.rssPath}>{rssUrl}</a>
+        <button class="button button--quiet" type="button" data-copy-rss={rssUrl} hidden>Copy RSS feed</button>
+      </div>
       <p class="copy-status" aria-live="polite"></p>
+      <a class="blog-feed" href={platforms.blogRss.url}>Blog RSS feed</a>
     </section>
   </section>
   <script>
@@ -34,4 +48,36 @@ const categoryLabels = podcast.categories.map(({ text, subcategory }) => (subcat
     }
   </script>
 </BaseLayout>
-<style>.listen-page { max-width: 58rem; } .podcast-category { margin-bottom: var(--space-3); color: var(--swm-text-muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; } .platforms { display: grid; gap: var(--space-2); } .platforms a { display: flex; min-height: 5rem; align-items: center; justify-content: space-between; padding: var(--space-3); text-decoration: none; } .platforms a > * { position: relative; z-index: 1; } .platforms small { color: var(--swm-text-muted); } .rss-panel { margin-top: var(--space-5); padding: var(--space-4); } .rss-panel > * { position: relative; z-index: 1; } .rss-panel h2 { font-size: 2.2rem; } .copy-status { min-height: 1.7em; color: var(--swm-gold-light); font-size: .8rem; } @media (min-width: 40rem) { .platforms { grid-template-columns: repeat(2, 1fr); } .rss-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--space-3); } .copy-status { grid-column: 1 / -1; } }</style>
+<style>
+  .listen-page { max-width: 52rem; text-align: center; }
+  header, .feeds { display: grid; justify-items: center; gap: 1rem; }
+  header :global(svg) { width: 1.75rem; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); text-wrap: balance; }
+  h2 { font-size: clamp(2rem, 4vw, 2.75rem); text-wrap: balance; }
+  p { color: var(--swm-text-muted); text-wrap: pretty; }
+  .channels, .feed-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+  }
+  .channels { margin: 2rem 0; }
+  .directories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    max-width: 36rem;
+    margin-inline: auto;
+    margin-bottom: 3rem;
+  }
+
+  .feeds { border-top: 1px solid var(--swm-border-soft); padding-top: 2.5rem; }
+  .feed-actions { margin-block: 1rem; min-width: 0; }
+  .feed-actions a { overflow-wrap: anywhere; }
+  .copy-status { color: var(--swm-gold-light); }
+  .copy-status:empty, button[hidden] { display: none; }
+  .blog-feed { font-size: .9rem; color: var(--swm-text-muted); }
+</style>
