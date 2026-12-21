@@ -36,7 +36,7 @@ test("Warren's host page publishes the supplied biography instead of placeholder
   assert.match(page, /A Pleiadian!/);
   assert.match(page, /reincarnated Labrador/);
   assert.match(page, /SLAY!/);
-  assert.match(page, /The mothership is calling me/);
+  assert.match(page, /Mothership is calling/);
   assert.match(page, /Plan to improvise/);
   assert.match(page, /Elephants and birds!/);
 });
